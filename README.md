@@ -2,7 +2,7 @@
 
 A ray tracer built step by step in Python, from the first pixel to an Indonesian pinisi at sunset.
 
-![Pinisi at sunset](final.png)
+![Pinisi at sunset](boat.png)
 
 ## About this project
 
