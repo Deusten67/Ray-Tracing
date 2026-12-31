@@ -44,6 +44,3 @@ py Step8.py
 
 The full picture can take several minutes to render.
 
-## Credits
-
-I learned this step by step with help from Claude, an AI assistant. Claude explained each step and wrote some of the code, including the boat model.
