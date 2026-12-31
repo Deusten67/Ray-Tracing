@@ -208,13 +208,6 @@ def ray_color(origin, direction, bounces):
 
         if find_closest(point, light_direction) is not None:
             light = 0
-
-        if color == sail:
-            light = abs(dot(normal, light_direction))
-
- 
-        if find_closest(point, light_direction) is not None:
-            light = 0
         
         brightness = 0.4 + 0.6 * light
         red = int(color[0] * brightness)
