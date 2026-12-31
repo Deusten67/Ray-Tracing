@@ -57,6 +57,18 @@ def skycolor(direction):
         return sun_color
     return mix(color, sun_color, 0.6 * sun ** 60)
 
+wave_height = 0.05
+
+def add_waves(point, normal): 
+    x = point[0]
+    z = point[2]
+    wave_x = math.sin(5 * x + 3 * z) + math.sin(11 * x - 7 * z)
+    wave_z = math.sin(14 * z + 2 * x) + math.sin(23 * z - 5 * x)
+    return normalize((normal[0] + wave_height * wave_x,
+                      normal[1],
+                      normal[2] + wave_height * wave_z))
+    
+
 def reflect(direction, normal):
     k = 2 * dot(direction, normal)
     return (direction[0] - k * normal[0],
@@ -81,6 +93,8 @@ def ray_color(origin, direction, bounces):
                  origin[1] + direction[1] * distance,
                  origin[2] + direction[2] * distance)
         normal = normalize(subtract(point, center))
+        if radius == 1000: 
+            normal = add_waves(point, normal)
         light = max(0, dot(normal, light_direction))
 
         # Shadow: is something between this point and the sun?
@@ -124,5 +138,5 @@ for y in range(height):
                                 total_green // samples,
                                 total_blue // samples))
 
-image.save("step6.png")
+image.save("step6b.png")
 print("DONE!!")
