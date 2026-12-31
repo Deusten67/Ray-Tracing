@@ -2,8 +2,9 @@ from PIL import Image
 import random
 import math
 
-width = 400
-height = 225
+width = 1200
+height = 675
+
 
 view_height = 2.0
 view_width = view_height * width / height
