@@ -23,7 +23,7 @@ WRITE: 2 sentences. What is a pinisi, and why did you choose it?
 | 5 | Ground and shadows | ![Ground and shadows](step4b.png) |
 | 6 | Reflections and smooth edges | ![Reflections](step5b.png) |
 | 7 | Sunset and sea | ![Sunset and sea](step6.png) |
-| 8 | Waves, pinisi boat and glowing sails | ![Pinisi](final.png) |
+| 8 | Waves, pinisi boat and glowing sails | ![Pinisi](boat.png) |
 
 ## How it works
 
