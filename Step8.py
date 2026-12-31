@@ -2,8 +2,9 @@ from PIL import Image
 import math
 import random
  
-width = 400
-height = 225
+width = 1200
+height = 675
+samples = 16
  
 view_height = 2.0
 view_width = view_height * width / height
@@ -122,6 +123,15 @@ def hit_triangle(origin, direction, a, b, c):
     if slope > 0:
         normal = (-normal[0], -normal[1], -normal[2])
     return distance, normal
+
+boat_center = (0.28, 0.18, -2)
+boat_radius = 1.1
+
+def near_boat(origin, direction):
+    to_center = subtract(boat_center, origin)
+    b = dot(direction, to_center)
+    c = dot(to_center, to_center) - boat_radius**2
+    return c < 0 or (b > 0 and b**2 > c)
  
 def find_closest(origin, direction):
     best = None
@@ -135,6 +145,8 @@ def find_closest(origin, direction):
             if radius == 1000:
                 normal = add_waves(point, normal)
             best = (point, normal, color, shine)
+            if not near_boat(origin, direction):
+             return best
     for low, high, color in boxes:
         hit = hit_box(origin, direction, low, high)
         if hit is not None and hit[0] < best_distance:
