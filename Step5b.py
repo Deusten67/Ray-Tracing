@@ -112,6 +112,3 @@ for y in range(height):
 
 image.save("step5b.png")
 print("DONE!!")
-
-image.save("step5.png")
-print("DONE!!")
