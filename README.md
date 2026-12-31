@@ -10,7 +10,7 @@ I like graphics because I want to create cool visuals and games. I usually work 
 
 ## The scene
 
-WRITE: 2 sentences. What is a pinisi, and why did you choose it?
+A pinisi is a traditional sailing ship from South Sulawesi, Indonesia, with two masts and seven sails. I chose it because it comes from my home country, and because I find the shape of its sails interesting.
 
 ## Progress
 
