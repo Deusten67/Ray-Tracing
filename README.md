@@ -39,7 +39,7 @@ I learned how to find where a ray hits a sphere, a box and a triangle, how norma
 
 ```
 py -m pip install pillow
-py Final.py
+py Step8.py
 ```
 
 The full picture can take several minutes to render.
