@@ -245,8 +245,6 @@ def ray_color(origin, direction, bounces):
 image = Image.new("RGB", (width, height))
 eye = (0, 0, 0)
  
-samples = 4
- 
 for y in range(height):
     for x in range(width):
         total_red = 0
