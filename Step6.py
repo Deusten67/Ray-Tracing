@@ -25,7 +25,7 @@ def normalize(v):
     length = math.sqrt(dot(v, v))
     return (v[0] / length, v[1] / length, v[2] / length)
 
-light_direction = normalize((1, 1, 1))
+light_direction = normalize((-1, 0.3, -1))
 
 def hit_sphere(origin, direction, center, radius):
     to_center = subtract(center, origin)
@@ -39,6 +39,22 @@ def hit_sphere(origin, direction, center, radius):
         return None
     return distance
 
+horizon_color = (255, 150, 80)
+top_color = (60, 70, 150)
+sun_color = (255, 240, 200)
+
+def mix(start, end, t):
+    return(int(start[0] + t * (end[0] - start[0])),
+           int(start[1] + t * (end[1] - start[1])),
+           int(start[2] + t * (end[2] - start[2])))
+
+def skycolor(direction): 
+    t = min(1, max(0, direction[1]) *  1.5)
+    color = mix(horizon_color, top_color, t)
+    sun = max(0, dot(direction, light_direction))
+    if sun > 0.996:
+        return sun_color
+    return mix(color, sun_color, 0.6 * sun ** 60)
 
 def reflect(direction, normal):
     k = 2 * dot(direction, normal)
@@ -83,10 +99,7 @@ def ray_color(origin, direction, bounces):
         return (red, green, blue)
 
     t = 0.5 * (1 - direction[1])
-    red = int(128 + t * (255 - 128))
-    green = int(178 + t * (255 - 178))
-    blue = 255
-    return (red, green, blue)
+    return skycolor(direction)
 
 image = Image.new("RGB", (width, height))
 eye = (0, 0, 0)
